@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>재미공 타로 | 질문 하나만 던져봐</title>
+<meta name="description" content="연애·돈·이직, 카드가 먼저 답한다. 기본 뽑기는 무료, 깊은 해석은 잠겨 있다.">
+<meta property="og:title" content="재미공 타로">
+<meta property="og:description" content="질문 하나만 던져봐. 카드가 먼저 답한다.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#0b0e1a;--panel:rgba(255,255,255,.06);--line:rgba(245,197,24,.28);--gold:#f5c518;--gold2:#ffe58a;--text:#fff8e7;--muted:#c9c2ae;--red:#e63946}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:radial-gradient(900px 600px at 50% -10%,#2a2350 0%,var(--bg) 55%);color:var(--text);min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:28px 18px 120px}
+.logo{letter-spacing:.35em;font-size:11px;color:var(--gold);font-weight:800;text-align:center}
+h1{font-size:42px;line-height:1.08;margin:14px 0 10px;text-align:center;font-weight:900}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{text-align:center;color:var(--muted);line-height:1.6;margin:0 0 22px}
+.badge{display:block;width:fit-content;margin:0 auto 18px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--gold2);font-size:13px;background:rgba(245,197,24,.08)}
+.panel{background:var(--panel);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:20px;backdrop-filter:blur(10px);margin-bottom:16px}
+.label{font-size:13px;color:var(--gold2);font-weight:800;letter-spacing:.08em;margin-bottom:12px}
+.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.topic{appearance:none;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:var(--text);border-radius:14px;padding:13px 4px;font-size:15px;font-weight:700;cursor:pointer}
+.topic.on{background:var(--gold);color:#171200;border-color:var(--gold)}
+textarea{width:100%;min-height:76px;resize:vertical;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.3);color:var(--text);padding:14px;font-size:16px;font-family:inherit}
+textarea::placeholder{color:#8f8a7a}
+.fan{position:relative;height:210px;margin:8px 0 4px}
+.card{position:absolute;left:50%;top:18px;width:104px;height:164px;margin-left:-52px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,#1d1840,#0e0b26);cursor:pointer;transition:transform .35s,box-shadow .35s;transform-origin:50% 115%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:34px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(245,197,24,.35);border-radius:10px}
+.card.sel{box-shadow:0 0 0 3px var(--gold),0 18px 36px rgba(0,0,0,.55)}
+.card .num{position:absolute;top:-12px;right:-8px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;font-weight:900;display:none;align-items:center;justify-content:center;z-index:2}
+.card.sel .num{display:flex}
+.hint{text-align:center;color:var(--muted);font-size:14px;margin:6px 0 0}
+.cta{width:100%;border:0;border-radius:16px;padding:17px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171200;font-size:17px;font-weight:900;cursor:pointer;margin-top:16px}
+.cta:disabled{opacity:.35;cursor:not-allowed}
+.result{display:none}
+.picked{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.pcard{border:1px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center;background:linear-gradient(170deg,rgba(245,197,24,.14),rgba(0,0,0,.3))}
+.pcard .sym{font-size:38px;color:var(--gold)}
+.pcard .name{font-weight:900;margin-top:8px}
+.pcard .pos{font-size:12px;color:var(--muted);margin-top:4px}
+.pcard.rev .sym{display:inline-block;transform:rotate(180deg)}
+.score{display:flex;align-items:center;gap:14px}
+.score b{font-size:44px;color:var(--gold)}
+.bar{flex:1;height:10px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold))}
+.reading{line-height:1.75;color:#f3ecd9}
+.lock{position:relative;overflow:hidden}
+.lock .blur{filter:blur(7px);user-select:none;line-height:1.7;color:#ddd}
+.lock h3{margin:0 0 8px;font-size:17px}
+.lock .tag{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:.1em}
+.paybar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(8,10,22,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:none}
+.paybar .inner{max-width:520px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.price{flex:1}.price s{color:#9a9584;font-size:13px}.price b{display:block;font-size:22px;color:var(--gold)}
+.paybtn{flex:1.2;text-align:center;text-decoration:none;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171200;font-weight:900;padding:16px;border-radius:14px}
+.foot{text-align:center;color:#7d7868;font-size:12px;line-height:1.7;margin-top:22px}
+.again{background:none;border:1px solid rgba(255,255,255,.2);color:var(--text);width:100%;padding:14px;border-radius:14px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="logo">JAEMIGONG TAROT</div>
+  <h1>질문 하나만<br>던져봐. <em>카드가</em><br>먼저 답한다.</h1>
+  <p class="sub">고전 타로집 말고, 현대판으로 새로 만들었어.<br>연애 · 돈 · 이직, 지금 제일 궁금한 건 뭐야?</p>
+  <span class="badge">가입 없이 · 기본 뽑기 무료</span>
+
+  <section class="panel" id="ask">
+    <div class="label">1 · 주제 고르기</div>
+    <div class="topics" id="topics">
+      <button class="topic on" data-t="연애">연애</button>
+      <button class="topic" data-t="재물">돈</button>
+      <button class="topic" data-t="직장">이직</button>
+      <button class="topic" data-t="오늘">오늘</button>
+    </div>
+    <div class="label" style="margin-top:20px">2 · 질문 적기 (선택)</div>
+    <textarea id="q" placeholder="예: 그 사람, 나한테 진심일까?"></textarea>
+    <div class="label" style="margin-top:20px">3 · 카드 3장 뽑기</div>
+    <div class="fan" id="fan"></div>
+    <p class="hint" id="hint">끌리는 카드 3장을 눌러줘 (0/3)</p>
+    <button class="cta" id="go" disabled>카드 열기 · 무료</button>
+  </section>
+
+  <section class="result" id="result">
+    <div class="panel">
+      <div class="label" id="rTitle">오늘의 카드</div>
+      <div class="picked" id="picked"></div>
+      <div class="score"><b id="scoreNum">0</b><div class="bar"><i id="scoreBar" style="width:0%"></i></div></div>
+      <p class="reading" id="reading"></p>
+    </div>
+    <div class="panel lock"><div class="tag">잠금 · 심층 리딩 1</div><h3>상대 속마음, 카드가 숨긴 진짜 답</h3><p class="blur">그 사람이 말하지 않은 속마음은 생각보다 단순합니다. 지금 머뭇거리는 이유는 감정이 없어서가 아니라, 먼저 움직였을 때 잃을 것 같다는 두려움 때문입니다. 특히 세 번째 카드가 가리키는 시점이 중요합니다.</p></div>
+    <div class="panel lock"><div class="tag">잠금 · 심층 리딩 2</div><h3>타이밍 — 언제 움직여야 할까</h3><p class="blur">움직일 날짜는 정해져 있습니다. 너무 빨리 가면 역효과, 너무 늦으면 기회가 닫힙니다. 카드가 가리키는 골든 타임은 앞으로 며칠 안에 옵니다.</p></div>
+    <div class="panel lock"><div class="tag">잠금 · 심층 리딩 3</div><h3>지금 해야 할 행동 3가지</h3><p class="blur">첫째, 연락의 톤을 바꾸세요. 둘째, 상대가 반응할 수밖에 없는 한 문장을 보내세요. 셋째, 절대 하지 말아야 할 행동이 하나 있습니다.</p></div>
+    <div class="panel lock"><div class="tag">잠금 · 심층 리딩 4</div><h3>조심해야 할 함정</h3><p class="blur">좋아 보이는 선택 뒤에 숨은 함정이 있습니다. 이걸 모르고 결정하면 한 달 뒤에 후회할 수 있습니다.</p></div>
+    <div class="panel lock"><div class="tag">잠금 · 심층 리딩 5</div><h3>한 달 뒤, 이 질문의 결말</h3><p class="blur">결말은 이미 방향이 정해져 있습니다. 다만 마지막 카드가 뒤집히면 이야기가 완전히 달라집니다.</p></div>
+    <button class="again" onclick="location.reload()">다른 질문으로 다시 뽑기</button>
+  </section>
+
+  <p class="foot">재미공 매거진 · 기본 뽑기는 무료예요.<br>깊은 해석은 유료 리딩(2,900원)으로 열립니다. 타로는 재미와 참고용이에요.</p>
+</main>
+
+<div class="paybar" id="paybar"><div class="inner">
+  <div class="price"><s>정가 4,900원</s><b>2,900원</b></div>
+  <a class="paybtn" href="https://litt.ly/jaemigong_magazine" target="_blank" rel="noopener">심층 리딩 열기</a>
+</div></div>
+
+<script>
+const DECK=[
+["태양","☀","밝게 드러나는 답, 숨길수록 늦어진다"],["달","☾","불안하지만 직감이 맞다"],["별","★","희망이 다시 붙는 시기"],["연인","♥","마음이 오가는 신호"],["운명의 수레바퀴","◎","흐름이 바뀌는 전환점"],["마법사","✦","내가 먼저 움직이면 열린다"],["여사제","☽","말보다 눈치를 읽어라"],["황제","♜","주도권을 잡아야 한다"],["여황제","♛","풍요와 애정이 자란다"],["교황","✚","조언을 구하면 답이 보인다"],["전차","➤","속도를 내면 이긴다"],["힘","∞","부드럽게 버티는 쪽이 이긴다"],["은둔자","✧","혼자 정리할 시간이 필요하다"],["정의","⚖","공정한 계산이 답이다"],["매달린 사람","◇","관점을 바꾸면 풀린다"],["죽음","✕","끝내야 새로 시작된다"],["절제","≈","균형을 잡으면 안정된다"],["악마","♠","집착이 발목을 잡는다"],["탑","⚡","갑작스러운 변화, 오히려 기회"],["심판","♪","다시 연락이 오는 흐름"],["세계","●","완성에 가까운 답"],["바보","○","가볍게 시작하면 길이 열린다"]];
+let topic="연애",selected=[];
+document.querySelectorAll(".topic").forEach(b=>b.onclick=()=>{document.querySelectorAll(".topic").forEach(x=>x.classList.remove("on"));b.classList.add("on");topic=b.dataset.t});
+const fan=document.getElementById("fan"),hint=document.getElementById("hint"),go=document.getElementById("go");
+// deterministic shuffle per visit
+const order=[...DECK.keys()].sort(()=>Math.random()-.5);
+for(let i=0;i<9;i++){
+  const c=document.createElement("button");c.className="card";c.textContent="✦";
+  c.style.transform=`translateX(${(i-4)*34}px) rotate(${(i-4)*7}deg)`;c.style.zIndex=i;
+  c.innerHTML='<span class="num"></span>✦';
+  c.onclick=()=>{
+    const idx=selected.indexOf(i);
+    if(idx>=0){selected.splice(idx,1);c.classList.remove("sel")}
+    else if(selected.length<3){selected.push(i);c.classList.add("sel")}
+    document.querySelectorAll(".card.sel").forEach((el,j)=>el.querySelector(".num").textContent=selected.indexOf([...fan.children].indexOf(el))+1);
+    hint.textContent=`끌리는 카드 3장을 눌러줘 (${selected.length}/3)`;
+    go.disabled=selected.length!==3;
+  };
+  fan.appendChild(c);
+}
+go.onclick=()=>{
+  const picks=selected.map((s,j)=>{const d=DECK[order[s]];return{name:d[0],sym:d[1],mean:d[2],rev:Math.random()<.25,pos:["과거·원인","현재·핵심","미래·흐름"][j]}});
+  document.getElementById("ask").style.display="none";
+  const r=document.getElementById("result");r.style.display="block";
+  const q=document.getElementById("q").value.trim();
+  document.getElementById("rTitle").textContent=(q?`“${q}”`:`${topic} 운세`)+" · 기본 해석 (무료)";
+  document.getElementById("picked").innerHTML=picks.map(p=>`<div class="pcard ${p.rev?"rev":""}"><div class="sym">${p.sym}</div><div class="name">${p.name}${p.rev?" (역방향)":""}</div><div class="pos">${p.pos}</div></div>`).join("");
+  const score=62+Math.floor(Math.random()*36);
+  document.getElementById("scoreNum").textContent=score;
+  document.getElementById("scoreBar").style.width=score+"%";
+  document.getElementById("reading").innerHTML=
+    `<b>${picks[1].name}</b> 카드가 핵심이에요. ${picks[1].mean}.<br>`+
+    `원인은 <b>${picks[0].name}</b> — ${picks[0].mean}.<br>`+
+    `흐름은 <b>${picks[2].name}</b> 쪽으로 가고 있어요. ${picks[2].mean}.<br><br>`+
+    `그런데 왜 이 카드가 나왔는지, 상대 속마음과 타이밍은 아래에 잠겨 있어요.`;
+  document.getElementById("paybar").style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+</script>
+</body>
+</html>
